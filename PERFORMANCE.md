@@ -14,7 +14,6 @@
   - Many `CountryCard` components render again after sorting.
   - Each rendered `CountryCard` also renders its nested `DataTable`.
 
-
 ### Interaction B: Search countries
 
 - **Commit duration**: 1.7 s
@@ -29,7 +28,7 @@
 ### Interaction C: Change year
 
 - **Commit duration**: 1.8 s
-- **Render duration**: 30.2 ms
+- **Render duration**: 283.8 ms
 - **Screenshot**: ![Change year](./performance-starter/screenshots/baseline/change_year.png)
 - **Observations**:
   - Changing the year updates `selectedYear` in `App`, which causes the app subtree to render.
@@ -53,28 +52,27 @@
 
 ### Interaction A: Sort countries
 
-- **Commit duration**: \_\_\_ s
-- **Render duration**: \_\_\_ ms
+- **Commit duration**: 0.8 s
+- **Render duration**: 61.2 ms
 - **Screenshot**: ![Sort Countries](./performance-starter/screenshots/optimized/sort_countries.png)
 
 ### Interaction B: Search countries
 
-- **Commit duration**: \_\_\_ s
-- **Render duration**: \_\_\_ ms
+- **Commit duration**: 1.4 s
+- **Render duration**: 30.9 ms
 - **Screenshot**: ![Search countries](./performance-starter/screenshots/optimized/search_countries.png)
 
 ### Interaction C: Change year
 
-- **Commit duration**: \_\_\_ s
-- **Render duration**: \_\_\_ ms
-- **Screenshot**: ![screenshot](image.png)
+- **Commit duration**: 1.8 s
+- **Render duration**: 71.2 ms
+- **Screenshot**: ![Change year](./performance-starter/screenshots/optimized/change_year.png)
 
 ### Interaction D: Toggle column
 
-- **Commit duration**: \_\_\_ s
-- **Render duration**: \_\_\_ ms
-- **Screenshot**: ![screenshot](image.png)
-
+- **Commit duration**: 0.7 s
+- **Render duration**: 18.1 ms
+- **Screenshot**: ![Toggle column](./performance-starter/screenshots/optimized/toggle_column.png)
 
 ## Optimization 1: Stable Keys
 
@@ -112,7 +110,6 @@ This renders only visible country cards instead of the entire filtered list, red
 | ---------------- | ------------- | -------------- | ----------- |
 | Sort countries   | 259.9         | 61.2           | 76.45%      |
 | Search countries | 219.2         | 30.9           | 85.90%      |
-| Change year      | 30.2.         | 71.2           | \_\_\_%     |
-| Toggle column    | 37.3          | 18.1           | 51.47 %     |
-| **Average**      | **\_\_\_**    | **\_\_\_**     | **\_\_\_%** |
-
+| Change year      | 283.8         | 71.2           | 74.91%      |
+| Toggle column    | 37.3          | 18.1           | 51.47%      |
+| **Average**      | **200.05**    | **45.35**      | **77.33%**  |
