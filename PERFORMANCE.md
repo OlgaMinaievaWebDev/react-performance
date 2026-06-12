@@ -49,7 +49,31 @@
   - Many `CountryCard` components render again.
   - Each `DataTable` renders with a different columns array.
 
+## Optimized Measurements
 
+### Interaction A: Sort countries
+
+- **Commit duration**: \_\_\_ s
+- **Render duration**: \_\_\_ ms
+- **Screenshot**: ![Sort Countries](./performance-starter/screenshots/optimized/sort_countries.png)
+
+### Interaction B: Search countries
+
+- **Commit duration**: \_\_\_ s
+- **Render duration**: \_\_\_ ms
+- **Screenshot**: ![Search countries](./performance-starter/screenshots/optimized/search_countries.png)
+
+### Interaction C: Change year
+
+- **Commit duration**: \_\_\_ s
+- **Render duration**: \_\_\_ ms
+- **Screenshot**: ![screenshot](image.png)
+
+### Interaction D: Toggle column
+
+- **Commit duration**: \_\_\_ s
+- **Render duration**: \_\_\_ ms
+- **Screenshot**: ![screenshot](image.png)
 
 
 ## Optimization 1: Stable Keys
@@ -77,13 +101,18 @@ Memoized `CountryCard` with `React.memo` and memoized the year data map with `us
 
 Replaced filtering by year with a memoized lookup for the selected year record. This avoids creating a filtered array every time each data table renders.
 
+## Optimization 7: Virtualized Country List
+
+Replaced rendering all country cards with a virtualized list using `react-window`.
+This renders only visible country cards instead of the entire filtered list, reducing DOM work for large datasets.
+
 ## Summary of Improvements
 
 | Interaction      | Baseline (ms) | Optimized (ms) | Improvement |
 | ---------------- | ------------- | -------------- | ----------- |
-| Sort countries   | \_\_\_        | \_\_\_         | \_\_\_%     |
-| Search countries | \_\_\_        | \_\_\_         | \_\_\_%     |
-| Change year      | \_\_\_        | \_\_\_         | \_\_\_%     |
-| Toggle column    | \_\_\_        | \_\_\_         | \_\_\_%     |
+| Sort countries   | 259.9         | 61.2           | 76.45%      |
+| Search countries | 219.2         | 30.9           | 85.90%      |
+| Change year      | 30.2.         | 71.2           | \_\_\_%     |
+| Toggle column    | 37.3          | 18.1           | 51.47 %     |
 | **Average**      | **\_\_\_**    | **\_\_\_**     | **\_\_\_%** |
 

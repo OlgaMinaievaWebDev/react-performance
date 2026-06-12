@@ -4,6 +4,7 @@ import { CountryCard } from '../country-card/country-card';
 import { getPopulationForYear, createYearDataMap } from '../../utils/data-transformers';
 
 import styles from './country-list.module.css';
+import { List, type RowComponentProps } from 'react-window';
 
 type CountryListProps = {
   countries: Country[];
@@ -14,6 +15,12 @@ type CountryListProps = {
   sortField: 'name' | 'population';
   sortOrder: 'asc' | 'desc';
   onYearChange: (year: number) => void;
+};
+
+type CountryRowProps = {
+  countries: Country[];
+  selectedYear: number;
+  selectedColumns: string[];
 };
 
 export const CountryList = ({
@@ -43,16 +50,39 @@ export const CountryList = ({
       });
   }, [countries, searchQuery, selectedRegion, selectedYear, sortField, sortOrder]);
 
-  return (
-    <div className={styles.countryList}>
-      {filteredCountries.map((country) => (
+  const Row = ({
+    index,
+    style,
+    countries,
+    selectedYear,
+    selectedColumns,
+  }: RowComponentProps<CountryRowProps>) => {
+    const country = countries[index];
+
+    return (
+      <div style={style}>
         <CountryCard
-          key={country.id}
           country={country}
           selectedYear={selectedYear}
           selectedColumns={selectedColumns}
         />
-      ))}
+      </div>
+    );
+  };
+
+  return (
+    <div className={styles.countryList}>
+      <List
+        style={{ height: '80vh' }}
+        rowCount={filteredCountries.length}
+        rowHeight={300}
+        rowComponent={Row}
+        rowProps={{
+          countries: filteredCountries,
+          selectedYear,
+          selectedColumns,
+        }}
+      />
     </div>
   );
 };
