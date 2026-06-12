@@ -57,8 +57,25 @@
 Changed country card keys from array indexes to stable country IDs.
 This helps React preserve component identity when sorting or filtering.
 
+## Optimization 2: Memoized Filtering and Sorting
 
+Changed `CountryList` to memoize the filtered and sorted countries with `useMemo`. This prevents filtering and sorting from running again when unrelated state changes, such as toggling visible columns.
 
+## Optimization 3: Memoized SearchBar
+
+Memoized `SearchBar` with `React.memo` and stabilized `handleSearch` with `useCallback`. This prevents the search input from rendering when unrelated state changes, such as changing the selected year.
+
+## Optimization 4: Memoized YearSelector
+
+Memoized the available years list with `useMemo`, memoized `YearSelector` with `React.memo`, and stabilized `handleYearChange` with `useCallback`. This prevents the year selector from rendering when unrelated state changes.
+
+## Optimization 5: Memoized CountryCard Calculations
+
+Memoized `CountryCard` with `React.memo` and memoized the year data map with `useMemo`. This reduces repeated data transformations inside each country card and allows cards to skip rendering when their props do not change.
+
+## Optimization 6: Memoized DataTable Year Lookup
+
+Replaced filtering by year with a memoized lookup for the selected year record. This avoids creating a filtered array every time each data table renders.
 
 ## Summary of Improvements
 
