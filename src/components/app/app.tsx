@@ -51,29 +51,32 @@ export const App = () => {
     }));
   }, []);
 
-  const handleSortFieldChange = (field: 'name' | 'population') => {
-    setState({ ...state, sortField: field });
-  };
+  const handleSortFieldChange = useCallback((field: 'name' | 'population') => {
+    setState((prevState) => ({
+      ...prevState,
+      sortField: field,
+    }));
+  }, []);
 
-  const handleSortOrderToggle = () => {
-    setState({
-      ...state,
-      sortOrder: state.sortOrder === 'asc' ? 'desc' : 'asc',
-    });
-  };
+  const handleSortOrderToggle = useCallback(() => {
+    setState((prevState) => ({
+      ...prevState,
+      sortOrder: prevState.sortOrder === 'asc' ? 'desc' : 'asc',
+    }));
+  }, []);
 
-  const handleColumnToggle = (column: string) => {
-    setState({
-      ...state,
-      selectedColumns: state.selectedColumns.includes(column)
-        ? state.selectedColumns.filter((c) => c !== column)
-        : [...state.selectedColumns, column],
-    });
-  };
+  const handleColumnToggle = useCallback((column: string) => {
+    setState((prevState) => ({
+      ...prevState,
+      selectedColumns: prevState.selectedColumns.includes(column)
+        ? prevState.selectedColumns.filter((c) => c !== column)
+        : [...prevState.selectedColumns, column],
+    }));
+  }, []);
 
-  const handleModalToggle = () => {
-    setState({ ...state, isColumnModalOpen: !state.isColumnModalOpen });
-  };
+  const handleModalToggle = useCallback(() => {
+    setState((prevState) => ({ ...prevState, isColumnModalOpen: !prevState.isColumnModalOpen }));
+  },[]);
 
   if (isLoading) {
     return <LoadingSpinner />;
