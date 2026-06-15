@@ -76,7 +76,7 @@ export const App = () => {
 
   const handleModalToggle = useCallback(() => {
     setState((prevState) => ({ ...prevState, isColumnModalOpen: !prevState.isColumnModalOpen }));
-  },[]);
+  }, []);
 
   if (isLoading) {
     return <LoadingSpinner />;
